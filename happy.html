@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>致你 · 生辰之诗</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: "Georgia", "Times New Roman", serif;
+      background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+      color: #f8e8d8;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      text-align: center;
+      max-width: 780px;
+      padding: 50px 40px;
+      background: rgba(20, 18, 45, 0.45);
+      border-radius: 24px;
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 245, 220, 0.12);
+      box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+      position: relative;
+      animation: gentleFloat 12s ease-in-out infinite;
+    }
+
+    h1 {
+      font-size: 4.8rem;
+      margin: 0.2em 0 0.4em;
+      color: #fffef0;
+      text-shadow: 
+        0 0 20px #ff9ecd,
+        0 0 40px #c99eff,
+        0 0 80px #7f6eff;
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      font-size: 2.2rem;
+      margin: 0.4em 0 1.5em;
+      color: #d4c3ff;
+      font-style: italic;
+      opacity: 0.92;
+    }
+
+    .poem {
+      font-size: 1.38rem;
+      line-height: 2.1;
+      margin: 1.8em auto;
+      max-width: 680px;
+      color: #f5e9d2;
+      letter-spacing: 0.5px;
+    }
+
+    .poem .highlight {
+      color: #ffd1dc;
+      font-weight: 600;
+    }
+
+    .candle {
+      font-size: 7rem;
+      margin: 0.5em 0;
+      animation: flicker 3.5s infinite alternate;
+    }
+
+    .signature {
+      margin-top: 2.5em;
+      font-size: 1.4rem;
+      color: #e8d5ff;
+      font-style: italic;
+      opacity: 0.85;
+    }
+
+    .floating {
+      position: absolute;
+      font-size: 2.5rem;
+      pointer-events: none;
+      animation: drift linear forwards;
+      opacity: 0.7;
+    }
+
+    @keyframes gentleFloat {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50%     { transform: translateY(-18px) rotate(1deg); }
+    }
+
+    @keyframes flicker {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%     { opacity: 0.92; transform: scale(1.04); }
+    }
+
+    @keyframes drift {
+      to { transform: translateY(-120vh) translateX(var(--drift-x)) rotate(var(--rotate)); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="particles"></div>
+
+  <div class="container">
+    <div class="candle">🕯️✨</div>
+    <h1>生辰之光</h1>
+    <div class="subtitle">—— 献给最温柔的那颗星</div>
+
+    <div class="poem">
+      今夜，月光替我铺了一地银霜，<br>
+      风从远方捎来你的名字，轻叩心窗。<br><br>
+
+      又一年，时光在你眉间开出细小的花，<br>
+      而我仍像最初那样，<br>
+      把所有柔软的词都藏进这一句——<br>
+      <span class="highlight">愿你被世界爱得小心翼翼，</span><br>
+      <span class="highlight">却又被宇宙偏爱得肆意张扬。</span><br><br>
+
+      愿清晨的第一缕光吻过你的眼睫，<br>
+      愿深夜的星辰为你点亮回家的路，<br>
+      愿所有来不及说出口的喜欢，<br>
+      都在未来的某一天，化作双向奔赴的温柔。<br><br>
+
+      生日快乐，我亲爱的宇宙唯一。<br>
+      愿你永远是盛开的样子，<br>
+      而我，永远是偷偷爱着的那一个。
+    </div>
+
+    <div class="signature">—— 永远的仰望者 · 我亲爱的妈妈</div>
+  </div>
+
+  <script>
+    const particles = document.getElementById('particles');
+    const symbols = ['✨','🌙','🕯️','🌸','💫','🪷','🌟','❀'];
+
+    function createFloat() {
+      const el = document.createElement('div');
+      el.className = 'floating';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.top = '100vh';
+      el.style.fontSize = (Math.random() * 1.8 + 1.2) + 'rem';
+      el.style.animationDuration = (Math.random() * 20 + 18) + 's';
+      el.style.setProperty('--drift-x', (Math.random() * 80 - 40) + 'vw');
+      el.style.setProperty('--rotate', (Math.random() * 60 - 30) + 'deg');
+      particles.appendChild(el);
+
+      setTimeout(() => el.remove(), 30000);
+    }
+
+    setInterval(createFloat, 1200);
+
+    // 自定义签名（可选）
+    // document.querySelector('.signature').innerHTML = '—— 永远藏在你心口的影子 · Mike';
+  </script>
+</body>
+</html>
